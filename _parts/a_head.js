@@ -216,7 +216,7 @@ const METODO = {
   moco: {
     roubar: {
       bento: MR('certo', 'Os moços de recados dormem num monte, embaixo da escada. Mais um menino no monte não chama atenção. Saio dele com uma camisa.', 'The errand boys sleep in a heap under the stairs. One more boy in the heap draws no notice. I come out of it with a shirt.'),
-      lume: MR('meio', 'Uma saia vermelha embaixo da escada acorda o monte. Saio com uma camisa e com risada atrás. Um deles vai lembrar dela.', 'A red skirt under the stairs wakes the whole heap. I leave with a shirt and laughter behind me. One of them will remember her.'),
+      lume: MR('meio', 'Uma saia vermelha embaixo da escada acorda o monte. Saio com uma camisa e com risada atrás. De manhã, um deles ainda fala dela.', 'A red skirt under the stairs wakes the whole heap. I leave with a shirt and laughter behind me. By morning, one of them is still talking about her.'),
     },
     perto: {
       lume: MR('certo', 'Mostro uma moeda. Ele me dá a roupa, a corrida da manhã e o nome do sargento que bate nele. Por uma moeda, esquece o resto.', 'I show him a coin. He gives me his clothes, his morning run, and the name of the sergeant who beats him. For a coin, he forgets the rest.'),
@@ -290,18 +290,63 @@ const ALA_OPCOES = (filtro) => [
       T('— Sabe quanto custa uma galé parada na costa de vocês? O imposto de uma aldeia, por ano. E tem uma galé parada na frente de cada aldeia. E a gente aqui com o soldo atrasado.', '— You know what a galley sitting off your coast costs? A whole village’s taxes, every year. And there’s a galley sitting off every village. And us down here with our pay late.')] },
 ].map((o) => (filtro ? Object.assign({ se: (st) => filtro(st, o.id) }, o) : o));
 
-// os avisos (estilo Telltale)
+// os avisos (estilo Telltale), na voz dela: a dívida (D31). "Ela não cobra. Mas lembra de quem não pagou."
+// O primeiro nome do aviso escolhe o rosto (rostosAviso). Só "Ninguém vai lembrar disso." fica na fórmula antiga.
 const AV = {
-  orla: T('A Orla vai lembrar disso.', 'The Shore will remember this.'),
-  maru: T('Holuá vai lembrar disso.', 'Holuá will remember this.'),
-  lio: T('Ikaú vai lembrar disso.', 'Ikaú will remember this.'),
-  teshka: T('Kaheka vai lembrar disso.', 'Kaheka will remember this.'),
-  nhale: T('Nhalé vai lembrar disso.', 'Nhalé will remember this.'),
-  brann: T('Brann vai lembrar disso.', 'Brann will remember this.'),
-  trip: T('A tripulação vai lembrar disso.', 'The crew will remember this.'),
+  chefes: {
+    doce: T('As três casas ficaram me devendo.', 'The three houses are in my debt.'),
+    fria: T('A Orla ficou me devendo.', 'The Shore is in my debt.'),
+    comida: T('As casas pagaram mais do que vieram pedir.', 'The houses paid more than they came to ask.'),
+    sarnai: T('A casa de Sarnai me deve uma rota.', 'Sarnai’s house owes me a route.'),
+  },
+  oferendas: {
+    nomes: T('Cada um saiu me devendo o próprio nome.', 'Each one left owing me their own name.'),
+    chao: T('A Orla pagou no chão. Não me deve nada.', 'The Shore paid on the floor. It owes me nothing.'),
+    mentira: T('Quem mentiu leva a dívida na mão.', 'Whoever lied carries the debt in his hand.'),
+  },
+  iska: T('Iska pagou com a vergonha.', 'Iska paid with her shame.'),
+  // na escolha dos três: quem foi dado ao mar, e por quem
+  sel: {
+    maru: T('A casa de Holuá pagou com ele.', 'Holuá’s house paid with him.'),
+    lio: T('A casa de Ikaú pagou com ele.', 'Ikaú’s house paid with him.'),
+    teshka: T('A casa de Kaheka pagou com ela.', 'Kaheka’s house paid with her.'),
+    nhale: T('A roda pagou com Nhalé.', 'The ring paid with Nhalé.'),
+    brann: T('Brann pagou a própria entrada.', 'Brann paid his own way.'),
+  },
+  maru: { doce: T('Holuá me deve a virada.', 'Holuá owes me the turn.'), divertida: T('Holuá me deve o caminho.', 'Holuá owes me the way through.'), fria: T('Holuá pagou.', 'Holuá paid.') },
+  lio: { doce: T('Ikaú me deve o sono.', 'Ikaú owes me his sleep.'), divertida: T('Ikaú me deve a água doce.', 'Ikaú owes me the sweet water.'), fria: T('Ikaú paga no remo.', 'Ikaú pays at the oar.') },
+  teshka: { fria: T('Kaheka paga primeiro.', 'Kaheka pays first.'), doce: T('Kaheka ficou me devendo.', 'Kaheka is in my debt.'), divertida: T('Kaheka pagou com o nome do Ossian.', 'Kaheka paid with Ossian’s name.') },
+  nhale: { divertida: T('Nhalé pagou com a história.', 'Nhalé paid with the story.'), fria: T('Agora eu devo uma resposta à Nhalé.', 'Now I owe Nhalé an answer.') },
+  brann: { divertida: T('Brann me deve a seta mais reta.', 'Brann owes me his straightest bolt.'), doce: T('Brann me deve o homem da proa.', 'Brann owes me the man at the bow.'), fria: T('Brann pagou com o orgulho.', 'Brann paid with his pride.') },
+  trip: {
+    mentira: T('Agora eu devo à tripulação.', 'Now I owe the crew.'),
+    verdade: T('A tripulação sabe quanto deve.', 'The crew knows what it owes.'),
+    olhar: T('A tripulação já pagou.', 'The crew has already paid.'),
+    matar: T('A tripulação pagou com um dos seus.', 'The crew paid with one of its own.'),
+    galera: T('{MOT} me deve a coragem.', '{MOT} owes me the nerve.'),
+  },
+  // quem a Nhalé levou para o fundo, vivo
+  vida: {
+    maru: T('Holuá me deve a vida.', 'Holuá owes me his life.'),
+    lio: T('Ikaú me deve a vida.', 'Ikaú owes me his life.'),
+    teshka: T('Kaheka me deve a vida.', 'Kaheka owes me her life.'),
+    brann: T('Brann me deve a vida.', 'Brann owes me his life.'),
+  },
   ninguem: T('Ninguém vai lembrar disso.', 'No one will remember this.'),
-  laura: T('Laura vai lembrar disso.', 'Laura will remember this.'),
-  lavadeira: T('A lavadeira vai lembrar disso.', 'The washerwoman will remember this.'),
+  laura: T('A Laura não me deve nada. Ainda.', 'Laura owes me nothing. Yet.'),
+  lavadeira: {
+    levantar: T('A lavadeira me deve a bênção.', 'The washerwoman owes me the blessing.'),
+    usar: T('A lavadeira ficou me devendo. Eu cobro na coluna.', 'The washerwoman is in my debt. I collect on the march.'),
+  },
+};
+// na b04b, as dívidas da tripulação afundam; as de quem a Nhalé salvou, e as da Nhalé, ficam.
+// O aviso é texto (sobrevive ao salvar), então quem deve se acha pelo nome dentro dele.
+const avisoDaTrip = (a, st) => {
+  const s = String(a).replace('{MOT}', NOME_TRIP[st.f.motim || st.f.motimMorto] || '');
+  const quem = TRIP.find((k) => s.indexOf(NOME_TRIP[k]) >= 0);
+  if (!quem && s.indexOf('tripulação') < 0) return false;
+  const sv = salvo(st);
+  return !(sv && (quem === sv || quem === 'nhale'));
 };
 
 window.LIVRO_UI = {
@@ -413,4 +458,5 @@ window.LIVRO = {
     galera: T('a prisioneira', 'the prisoner'), conves: T('a prisioneira', 'the prisoner'), estrada: T('a prisioneira', 'the prisoner'), ala: T('a prisioneira', 'the prisoner'),
     capital: T('a hóspede', 'the guest'), cisterna: T('a hóspede', 'the guest'), noite: T('a hóspede', 'the guest'), dentro: T('a hóspede', 'the guest') },
   // o primeiro nome de um aviso escolhe o rosto que aparece nele
-  rostosAviso: { Holuá: 'maru', Ikaú: 'lio', Kaheka: 'teshka', Nhalé: 'nhale', Brann: 'brann', Laura: 'laura', 'Os Nymae': 'velha', 'A Orla': 'velha', 'The Shore': 'velha', 'A lavadeira': 'lavadeira', 'The washerwoman': 'lavadeira', Markus: 'markus', Justine: 'justine', Joseph: 'joseph', Varr: 'varr', Ansel: 'ansel' },
+  rostosAviso: { Holuá: 'maru', Ikaú: 'lio', Kaheka: 'teshka', Nhalé: 'nhale', Brann: 'brann', Laura: 'laura', 'Os Nymae': 'velha', 'A Orla': 'velha', 'The Shore': 'velha', 'A lavadeira': 'lavadeira', 'The washerwoman': 'lavadeira',
+    Sarnai: 'sarnai', Iska: 'iska', casas: 'velha', houses: 'velha', 'Cada um': 'velha', 'Each one': 'velha', 'Quem mentiu': 'velha', 'Whoever lied': 'velha', Markus: 'markus', Justine: 'justine', Joseph: 'joseph', Varr: 'varr', Ansel: 'ansel' },

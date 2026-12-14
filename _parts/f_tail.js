@@ -15,21 +15,17 @@
 
   // ---------------------------------------------------------------- o que este capítulo deixa para os próximos
   estadoFinal: (st) => {
-    const it = J(st, 'interrogatorio'), m = J(st, 'morta');
+    // A Madrinha morre no Cap. VIII (D32). Fica o que o VIII lê, mais a moeda, o Simon, os olhos e as testemunhas, que ele pode usar
     return {
-      tripulacao: (J(st, 'tripulacao').escolhidos || []).map((k) => ({ id: k, resposta: st.escolhas['n_' + k] || null, lealdade: leal(st, k) })),
-      motim: st.f.motim || null, matouNoMotim: st.f.motimMorto || null, sobrevivente: salvo(st), oferendas: st.escolhas.oferendas || null, olhos: st.escolhas.olhos || null,
-      alvena: { rota: sabe(st, 'rota'), vivos: sabe(st, 'vivos'), perto: sabe(st, 'perto') }, estrago: st.f.estrago || 0, carcereiros: [st.escolhas.carcereiro, st.escolhas.carcereiro2].filter(Boolean),
-      ordem: st.escolhas.ordem || null, abriuMao: J(st, 'mao').quando || null, rosto: st.escolhas.rosto || null,
-      morta: { toques: m.toques || 0, ouvidas: (m.ouvidas || []).length }, carcereiro: st.escolhas.carcereiro || null,
-      interrogatorio: { ouro: it.ouro || 0, vermelho: it.verm || 0, termos: termos(st), nome: !!st.f.lam_madrinha }, // nome: ela disse à Laura que na Orla a chamam de Madrinha (o Cap. VIII lê)
-      tregua: { chefes: st.f.trChefes || 0, suspeita: st.f.trSusp || 0, sarnai: st.escolhas.trSarnai || null, ossian: st.escolhas.trOssian || null, ruo: st.escolhas.trRuo || null }, erros: st.f.erros || 0, tentativas: st.tentativas || 0,
+      oferendas: st.escolhas.oferendas || null,
+      interrogatorio: { termos: termos(st), nome: !!st.f.lam_madrinha }, // nome: ela disse à Laura que na Orla a chamam de Madrinha (o Cap. VIII lê)
+      tregua: { chefes: st.f.trChefes || 0, suspeita: st.f.trSusp || 0, sarnai: st.escolhas.trSarnai || null, ossian: st.escolhas.trOssian || null, ruo: st.escolhas.trRuo || null },
       semente: !!st.f.semente, usouSimon: !!st.f.usouSimon, confessou: !!st.f.confessou,
-      fuga: st.escolhas.trajeCriada || st.escolhas.sombra || null,
       alvos: [1, 2, 3].map((k) => ({ alvo: window.LIVRO.alvoNoite(st, k), mascara: st.escolhas['masc' + k] || null, saida: st.escolhas['saida' + k] || null, roupa: st.escolhas['traje' + k] || null, resultado: J(st, 'noite' + k).resultado || null })),
-      lavadeira: st.escolhas.lavadeira || null, piscadas: Object.assign({}, st.piscadas), rostos: st.vestiu.slice(), corpos: st.corpos, testemunhas: st.testemunhas,
-      alarme: st.alarme, disfarce: st.escolhas.disfarce || null, agua: st.escolhas.agua || null, intendenteViu: !!st.f.intendenteViu,
-      tom: Object.assign({}, st.tom), colecao: st.colecao.slice(), consorte: consorte(st), escolhas: st.escolhas,
+      lavadeira: st.escolhas.lavadeira || null, alarme: st.alarme, disfarce: st.escolhas.disfarce || null, intendenteViu: !!st.f.intendenteViu,
+      consorte: consorte(st), escolhas: st.escolhas,
+      moeda: st.escolhas.moeda || null, // na cela, o que ela fez com a moeda da Laura: mao, palma ou nome (a moeda segue com ela, como o Cap. VIII mostra)
+      piscadas: Object.assign({}, st.piscadas), testemunhas: st.testemunhas,
     };
   },
 
@@ -101,6 +97,7 @@
       rosto: { pegar: T('Pegou a mão', 'Took the hand'), ver: T('Viu afundar', 'Watched it go under'), decorar: T('Decorou o rosto', 'Learned the face'), nhale: T('Deu a mão à Nhalé', 'Gave the hand to Nhalé') },
       olhos: { devagar: T('Abriu os olhos para o sargento', 'Opened her eyes for the sergeant'), sorrir: T('Sorriu para quem a carregava', 'Smiled at the one carrying her'), nome: T('Disse o nome da Laura', 'Said Laura’s name') },
       carcereiro: { wim: T('Wim, o que cantarola', 'Wim, who hums'), garrick: T('Garrick, o que nunca olha', 'Garrick, who never looks'), pell: T('Pell, o que reza', 'Pell, who prays'), dunstan: T('Dunstan, o que conta moedas', 'Dunstan, who counts coins') },
+      moeda: { mao: T('Deixou a moeda andar pelos dedos', 'Let the coin walk across her knuckles'), palma: T('Apertou a moeda até marcar a palma', 'Squeezed the coin until it marked her palm'), nome: T('Disse o nome dela para a moeda', 'Said her name to the coin') },
       trRuo: { moeda: T('Pôs uma moeda na mão do Ruo', 'Put a coin in Ruo’s hand'), deixei: T('“A Sentença boia porque eu deixei.”', '“The Sentence floats because I let her.”'), irmao: T('Apontou a Sarnai para o Ruo', 'Pointed Ruo at Sarnai') },
       lavadeira: { levantar: T('A mão no rosto dela', 'The hand on her face'), usar: T('Mandou para a coluna', 'Sent her to the column'), matar: T('A cisterna', 'The cistern') },
       disfarce: { estrebaria: T('Moço da estrebaria', 'Stable hand'), forja: T('Ajudante de ferreiro', 'Smith’s helper'), ilse: T('Ajudante de curandeiro', 'Healer’s helper'), nell: T('Moça da cozinha', 'Kitchen girl') },
@@ -108,7 +105,7 @@
     };
     const Q = {
       chefes: T('Os chefes da Orla', 'The chiefs of the Shore'), oferendas: T('As oferendas', 'The offerings'), ordem: T('Diante da Sentença', 'Facing the Sentence'), rosto: T('A última mão', 'The last hand'), olhos: T('No convés da Sentença', 'On the Sentence’s deck'),
-      carcereiro: T('Na Ala Funda', 'In the Deep Ward'), trRuo: T('A trégua', 'The truce'), lavadeira: T('A lavadeira', 'The washerwoman'), disfarce: T('O último rosto', 'The last face'), agua: T('A água', 'The water'),
+      carcereiro: T('Na Ala Funda', 'In the Deep Ward'), trRuo: T('A trégua', 'The truce'), lavadeira: T('A lavadeira', 'The washerwoman'), disfarce: T('O último rosto', 'The last face'), agua: T('A água', 'The water'), moeda: T('A moeda da Laura', 'Laura’s coin'),
     };
     const linhas = [];
     Object.keys(R).forEach((k) => { const v = st.escolhas[k]; if (v && R[k][v]) linhas.push({ id: k, opcao: v, q: t(Q[k]), a: t(R[k][v]) }); });
@@ -228,9 +225,8 @@ function NOITE(k) {
     ]).filter(Boolean);
   };
   // a volta antes do sol (a primeira noite volta pela rua das lavanderias)
-  const VOLTA = {
-    2: T('Volto pelo bueiro com a chuva. Quando o guarda abre a porta, estou na cama, e só o travesseiro está molhado.', 'I come back through the drain with the rain. When the guard opens the door, I am in bed, and only the pillow is wet.'),
-  };
+  // (a segunda volta virou a madrugada, n2v: o ritual de deitar seca, como escolha)
+  const VOLTA = {};
   // a roupa: o jeito do dono × o rosto com que ela saiu (Bento ou Lume)
   const saida = (st) => st.escolhas['saida' + k] || 'bento';
   const metodo = (st, m) => { const M = METODO[window.LIVRO.mascNoite(st, k)] || METODO.criadaC; return m === 'matar' ? M.matar : m === 'roubar' ? M.roubar[saida(st)] : M.perto[saida(st)]; };
@@ -243,7 +239,9 @@ function NOITE(k) {
       fundo: { img: IMG('n-dia' + k), dim: .45, clima: 'poeiraCal', foco: '55% 45%' },
       texto: (st) => [DIA[k], ...(k > 1 ? [ECO(st)] : []), ...(k === 3 && (st.f.erros || 0) > 0 ? [T('Na porta da Cidadela dobraram a guarda. Alguém deu falta de uma roupa, ou de uma pessoa, e agora olham duas vezes para cada rosto.', 'At the Citadel gate they have doubled the guard. Someone missed a set of clothes, or a person, and now they look twice at every face.')] : [])],
       minijogo: 'escuta', jogoId: 'dia' + k, mgNome: T('Ouvir um, guardar o rosto', 'Hear one, keep the face'),
-      depois: [T('Guardo o rosto e sigo de longe até ver onde dorme. De noite, ele serve.', 'I keep the face, and follow from a distance until I see where they sleep. By night it will be of use.')] },
+      depois: (st) => [k === 3 && st.escolhas.madrugada === 'agua'
+        ? T('Guardo os dois rostos e sigo cada um de longe até ver onde dorme. De noite, eles servem.', 'I keep both faces, and follow each from a distance until I see where they sleep. By night they will be of use.')
+        : T('Guardo o rosto e sigo de longe até ver onde dorme. De noite, ele serve.', 'I keep the face, and follow from a distance until I see where they sleep. By night it will be of use.')] },
     k < 3 ? { id: 'n' + k + 'a', noite: k, zona: 'noite', agua: 0, sal: .32 + k * .08, fundo: { img: IMG('n-noite' + k), dim: .5, clima: k === 2 ? 'chuva' : null, foco: '55% 40%' },
       texto: (st) => [NT[k], RUMO(st)],
       escolha: { id: 'alvo' + k, pergunta: T('Atrás de quem eu vou?', 'Whom do I go after?'), opcoes: [
@@ -296,5 +294,15 @@ function NOITE(k) {
       texto: (st) => [ouviu(st, 'edric') ? T('Os relatórios do conselho estão numa pasta de couro em cima da mesa grande, cinco papéis com selo. Edric lê todos em voz alta de manhã, na ordem em que estiverem na pasta.', 'The council’s reports lie in a leather folder on the great table, five sealed papers. Edric reads them all aloud in the morning, in the order they lie in the folder.') : T('Os relatórios do conselho estão numa pasta de couro em cima da mesa grande, cinco papéis com selo. Alguém vai ler esses papéis para o conselho de manhã, um atrás do outro.', 'The council’s reports lie in a leather folder on the great table, five sealed papers. Someone will read these papers to the council in the morning, one after another.')],
       minijogo: 'ordem', jogoId: 'noite' + k, mgNome: T('Os papéis do conselho', 'The council’s papers'),
       depois: ordemFim });
+  // a madrugada antes do último dia (P66, P5): o ritual de d02 vira escolha e separa o Anzol do Ouvir
+  if (k === 2) pgs.push({ id: 'n2v', noite: 2, zona: 'capital', agua: .4, sal: .48, fundo: { img: IMG('t06-quarto'), dim: .58, clima: 'chuva', foco: '70% 55%' },
+    texto: [T('Volto pelo bueiro com a chuva, pela cisterna, até embaixo da laje. Falta pouco para o sol, e amanhã é o último dia.', 'I come back through the drain with the rain, through the cistern, to beneath the flagstone. Sunrise is close, and tomorrow is the last day.')],
+    escolha: { id: 'madrugada', pergunta: T('A água, antes da porta abrir', 'The water, before the door opens'), opcoes: [
+      { id: 'seca', gesto: true, txt: T('Passar as mãos pelo corpo e deitar seca, como todas as noites.', 'Run my hands down my body and lie down dry, as every night.'),
+        resultado: [T('A água desce de mim pelas frestas da laje. Quando o guarda abre a porta, estou na cama, e só o travesseiro está molhado.', 'The water leaves me through the cracks in the flagstone. When the guard opens the door, I am in bed, and only the pillow is wet.')] },
+      { id: 'agua', gesto: true, alarme: 1, txt: T('Ficar na água mais um pouco. Amanhã eu preciso dela.', 'Stay in the water a little longer. Tomorrow I need it.'),
+        resultado: [T('Fico embaixo da laje até ouvir a chave. Subo com a água ainda nos ombros.', 'I stay under the flagstone until I hear the key. I come up with the water still on my shoulders.'),
+          T('A junta fecha úmida. O guarda passa a bota em cima dela antes de sair.', 'The seam closes damp. The guard drags his boot over it before he leaves.')] },
+    ] } });
   return pgs;
 }

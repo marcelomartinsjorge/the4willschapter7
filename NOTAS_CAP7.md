@@ -374,3 +374,27 @@ Feedback de uma run inteira do Marcelo, aplicado onde ele viu e, pelos mesmos pr
 **Motor**
 - **Minijogos de fala (Anzol e Laura):** depois da resposta do outro, o jogo espera o botão Continuar. Nada some antes de o leitor ler.
 - **Alarme:** a morte da Iska nunca contou (é na Orla). Contam os erros na Capital e na estrada: na terceira, a Capital acha a Madrinha. A Greta no poço é um deles; agora a opção diz que é morte.
+
+## v6 · 13/12/2026 · interatividade (Prompt Mestre v7) e o aviso da dívida
+
+Medido com o script v7, por rota: **de 61% para 69 a 70%** de telas com agência (piso 65%). Sem minijogo novo. Os minijogos vizinhos sumiram; o maior trecho sem toque caiu de 6 para 4 ou 5 telas.
+
+**O aviso da dívida (D31).** Saiu a fórmula "vai lembrar disso"; o aviso diz quem ficou devendo ou quem pagou, um por opção (a frase da velha: "Ela não cobra. Mas lembra de quem não pagou."). Só "Ninguém vai lembrar disso." fica. Na b04b, as dívidas da tripulação afundam; as de quem a Nhalé salvou ficam (o filtro agora acha a pessoa pelo nome no texto, e sobrevive a recarregar o jogo). A linha da Lume: "De manhã, um deles ainda fala dela."
+
+**Escolhas novas**
+- **a03 · o choro nos pés** (depois do D03): tirar o pé e sorrir / deixar até ela acabar / a mão na cabeça dela até a testa tocar o degrau.
+- **a06 · o menino da moeda:** uma moeda da saia / "Pede você, então." / fechar a mão.
+- **a06b · o Ossian na porta:** o sorriso / "Quando a Orla voltar a ter mesa…" / "Eu deixei você me contar, Ossian. Esse foi o pagamento." Ecoa na t03.
+- **c02 · a vara:** olhar até parar / contar as batidas.
+- **c05 · a moeda, molhada:** andar pelos dedos / apertar até marcar a palma / dizer "Laura" para ela. A moeda segue na mão dela em todas, porque o Cap. VIII a mostra nos nós dos dedos e caindo da manga.
+- **t01 · o menino do mercado** no molhe de Alvena, só se o rosto da Iska escorregou na a10.
+- **t03o · calar** com o Ossian (quarta opção): ele fala sozinho e assina.
+- **t04 · o caderno:** ler de cabeça para baixo a linha que a Laura vai citar na t05 / olhar a água.
+- **t05 · a Laura espera:** agradecer com a cabeça / olhar o mapa, para o sul / não dizer nada.
+- **n2v · a madrugada** (tela nova, a volta da segunda noite): deitar seca / ficar na água (alarme +1; no terceiro dia ela ouve dois em vez de um).
+
+**O que o capítulo grava (D32: a Madrinha morre no VIII).** O `estadoFinal` ficou com o que o VIII lê, mais `usouSimon`, `moeda`, `piscadas` e `testemunhas`. O `interrogatorio` guarda só `termos` e `nome`.
+
+**Motor:** o Ouvir aceita `pick` como função do estado (`jogos7.js`).
+
+**Fora:** o sobrevivente de pé na t02 ficou como está (cena contemplativa). As noites mais curtas esperam a sua amiga.

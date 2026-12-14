@@ -90,7 +90,8 @@ function escolhe(root, c, cfg, modo) {
     if (BOT()) setTimeout(() => { const bs = [...grade.querySelectorAll('.es-c')].sort(() => (window.__rnd ? R() - .5 : 0)); bs.slice(0, cfg.pick).forEach((b, i) => setTimeout(() => b.click(), 30 + i * 30)); setTimeout(() => { const ok = root.querySelector('.es-ok'); ok && ok.click(); }, 60 + cfg.pick * 40); }, 60);
   });
 }
-const escuta = (root, c) => escolhe(root, c, c.L.escuta[c.p.jogoId], 'ouvir');
+// o pick pode depender do estado (o terceiro dia: dois, se ela ficou na água de madrugada)
+const escuta = (root, c) => { const cfg = c.L.escuta[c.p.jogoId]; return escolhe(root, c, Object.assign({}, cfg, { pick: val(cfg.pick, c.st) }), 'ouvir'); };
 const tripulacao = (root, c) => escolhe(root, c, Object.assign({ titulo: c.L.tripulacao.titulo }, c.L.tripulacao), 'trip');
 
 // ================================================================== ABRIR A MÃO
